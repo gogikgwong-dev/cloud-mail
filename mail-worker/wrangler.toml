@@ -16,6 +16,9 @@ database_id = "ddfe99be-0260-48aa-a9d6-b73c01d5275f"
 binding = "kv"
 id = "2162f87606e14b3ab7802e6ee7295131"
 
+[triggers]
+crons = ["0 * * * *"]
+
 [[send_email]]
 name = "forward"
 
@@ -29,12 +32,12 @@ not_found_handling = "single-page-application"
 run_worker_first = ["/api/*", "/oss/*", "/static/*", "/attachments/*", "/proxy", "/realtime"]
 
 [[durable_objects.bindings]]
-name = "realtime"
-class_name = "RealtimeDurableObject"
+name = "ws"
+class_name = "MailHub"
 
 [[migrations]]
 tag = "v1"
-new_sqlite_classes = ["RealtimeDurableObject"]
+new_sqlite_classes = ["MailHub"]
 
 [build]
 command = "pnpm --prefix ../mail-vue install && pnpm --prefix ../mail-vue run build"
