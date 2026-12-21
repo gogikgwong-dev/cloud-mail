@@ -16,9 +16,6 @@ database_id = "ddfe99be-0260-48aa-a9d6-b73c01d5275f"
 binding = "kv"
 id = "2162f87606e14b3ab7802e6ee7295131"
 
-[triggers]
-crons = ["0 * * * *"]
-
 [[send_email]]
 name = "forward"
 
